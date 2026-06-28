@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuraStock — Fariz Sidki</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind theme extension via runtime config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Fraunces"', 'serif'],
+          },
+          colors: {
+            cream: '#FAF6EF',
+            lavender: {
+              50: '#F4EFFA',
+              100: '#E7DCF5',
+              200: '#D4C2EE',
+              300: '#C0A6E5',
+              400: '#A988D8',
+            },
+            mint: {
+              50: '#EDF7F1',
+              100: '#D6ECDE',
+              200: '#B6D8C5',
+              300: '#92C2A8',
+            },
+            peach: {
+              50: '#FCF1EB',
+              100: '#F7DDD0',
+              200: '#F2C5B0',
+              300: '#EBA98C',
+            },
+            sky: {
+              pastel: '#C7DCEE',
+            },
+            ink: '#3A3D5C',
+            inkSoft: '#6B6E8A',
+          },
+          boxShadow: {
+            soft: '0 18px 40px -22px rgba(74, 70, 120, 0.25), 0 6px 14px -8px rgba(74, 70, 120, 0.12)',
+            softer: '0 8px 24px -14px rgba(74, 70, 120, 0.22)',
+            inner_soft: 'inset 0 1px 0 0 rgba(255,255,255,0.6)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body class="font-sans antialiased min-h-screen overflow-hidden">
+  <!--               FLOATING THEME TOGGLE                     -->
+  <button id="theme-toggle" class="theme-toggle" data-testid="theme-toggle" aria-label="Toggle theme">
+    <span class="tt-ico" id="tt-ico" aria-hidden="true">
+      <!-- icon swapped by JS -->
+    </span>
+    <span id="tt-label">Light</span>
+  </button>
+  <!--                  BACKGROUND DECORATION                  -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-24 w-[420px] h-[420px] rounded-full bg-lavender-100 blur-3xl opacity-70"></div>
+    <div class="absolute top-1/3 -right-32 w-[460px] h-[460px] rounded-full bg-peach-100 blur-3xl opacity-60"></div>
+    <div class="absolute -bottom-40 left-1/4 w-[520px] h-[520px] rounded-full bg-mint-100 blur-3xl opacity-60"></div>
+  </div>
+  <!--                      WELCOME SCREEN                     -->
+  <section
+    id="screen-welcome"
+    class="screen flex min-h-screen w-full items-center justify-center px-6 py-10"
+  >
+    <div
+      class="w-full max-w-xl rounded-[28px] bg-white/80 backdrop-blur-md shadow-soft border border-white/70 p-8 sm:p-10 reveal"
+    >
+      <!-- Logo (fblack.svg via CSS mask, follows theme color) -->
+      <div class="flex flex-col items-center text-center">
+        <div class="logo-frame mb-5" data-testid="welcome-logo">
+          <div class="logo-mask size-lg" aria-label="KuraStock logo"></div>
+        </div>
+
+        <h1
+          class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-ink"
+          data-testid="welcome-title"
+        >
+          KuraStock
+        </h1>
+        <p
+          class="mt-2 text-sm sm:text-base text-inkSoft font-medium tracking-wide"
+          data-testid="welcome-subtitle"
+        >
+          by
+          <span class="text-ink font-semibold">Fariz Sidki</span>
+        </p>
+      </div>
+
+      <!-- Description -->
+      <div class="mt-8 text-center">
+        <p class="text-sm leading-relaxed text-inkSoft">
+          Program versi demo dengan alur Welcome → Login → Dashboard.
+          Klik tombol Generate Demo Data untuk membuat data demo terlebih dahulu,
+          lalu lanjutkan ke proses login.
+          (Tidak terdapat data asli dan fitur terbatas)
+        </p>
+      </div>
+
+      <!-- Credential Card -->
+      <div
+        class="mt-6 rounded-2xl bg-lavender-50/80 border border-lavender-100 p-4 sm:p-5 shadow-inner_soft"
+        data-testid="credential-card"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-xl bg-lavender-200 flex items-center justify-center shrink-0"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-5 h-5 text-ink">
+              <path d="M12 11V7a4 4 0 1 0-8 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="3" y="11" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="12" cy="16" r="1.4" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-inkSoft font-semibold">
+              Demo Credentials
+            </p>
+            <div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+              <span class="text-inkSoft">Username:
+                <span class="font-semibold text-ink ml-1 px-2 py-0.5 rounded-md bg-white/70 border border-lavender-100">admin</span>
+              </span>
+              <span class="text-inkSoft">Password:
+                <span class="font-semibold text-ink ml-1 px-2 py-0.5 rounded-md bg-white/70 border border-lavender-100">admin123</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-7 flex flex-col gap-3">
+        <button
+          id="btn-generate-data"
+          data-testid="generate-demo-btn"
+          class="btn-pastel btn-lavender"
+        >
+          <span class="btn-label">Generate Demo Data</span>
+          <span class="btn-loader hidden" aria-hidden="true">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </span>
+        </button>
+
+        <button
+          id="btn-goto-login"
+          data-testid="goto-login-btn"
+          class="btn-pastel btn-mint opacity-50 pointer-events-none"
+          disabled
+        >
+          Continue to Login
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-4 h-4 ml-1.5">
+            <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <p
+          id="generate-status"
+          class="text-xs text-center text-inkSoft mt-1 min-h-[16px]"
+          data-testid="generate-status"
+        ></p>
+      </div>
+    </div>
+  </section>
+  <!--                       LOGIN SCREEN                      -->
+  <section
+    id="screen-login"
+    class="screen hidden min-h-screen w-full items-center justify-center px-6 py-10"
+  >
+    <div
+      class="w-full max-w-md rounded-[28px] bg-white/85 backdrop-blur-md shadow-soft border border-white/70 p-8 sm:p-10 reveal"
+    >
+      <div class="flex flex-col items-center text-center mb-7">
+        <div class="logo-frame mb-4" style="padding: 8px; border-radius: 16px;">
+          <div class="logo-mask size-md" aria-label="KuraStock"></div>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Sign In</h2>
+        <p class="text-sm text-inkSoft mt-1">Masuk ke <span class="font-semibold text-ink">KuraStock</span> untuk melanjutkan</p>
+      </div>
+
+      <form id="login-form" class="space-y-4" data-testid="login-form" novalidate>
+        <div>
+          <label class="text-xs font-semibold uppercase tracking-[0.14em] text-inkSoft" for="username">
+            Username
+          </label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="admin"
+            data-testid="login-username-input"
+            class="input-pastel mt-1.5"
+          />
+        </div>
+        <div>
+          <label class="text-xs font-semibold uppercase tracking-[0.14em] text-inkSoft" for="password">
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            data-testid="login-password-input"
+            class="input-pastel mt-1.5"
+          />
+        </div>
+
+        <p
+          id="login-error"
+          class="text-sm text-rose-500/90 bg-rose-50 border border-rose-100 rounded-xl px-3 py-2 hidden"
+          data-testid="login-error"
+        ></p>
+
+        <button
+          type="submit"
+          data-testid="login-submit-btn"
+          class="btn-pastel btn-lavender w-full mt-2"
+        >
+          Sign In
+        </button>
+
+        <button
+          type="button"
+          id="btn-back-welcome"
+          data-testid="back-welcome-btn"
+          class="btn-pastel btn-ghost w-full"
+        >
+          Back to Welcome
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!--                     DASHBOARD SCREEN                    -->
+  <section
+    id="screen-dashboard"
+    class="screen hidden min-h-screen w-full px-4 sm:px-6 py-5"
+  >
+    <div class="mx-auto w-full max-w-7xl h-[calc(100vh-40px)] flex gap-5 reveal">
+      <!-- Sidebar -->
+      <aside
+        class="hidden md:flex flex-col w-64 rounded-[24px] bg-white/85 backdrop-blur-md shadow-soft border border-white/70 p-5"
+        data-testid="dashboard-sidebar"
+      >
+        <div class="flex items-center gap-3 px-1 pb-5 border-b border-lavender-50">
+          <div class="logo-frame size-sm">
+            <div class="logo-mask size-sm" aria-label="KuraStock"></div>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-ink leading-tight">KuraStock</p>
+            <p class="text-[11px] text-inkSoft">Fariz Sidki</p>
+          </div>
+        </div>
+
+        <nav class="mt-4 flex-1 flex flex-col gap-1.5" id="sidebar-nav">
+          <button class="nav-item active" data-route="input" data-testid="nav-input">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-4 h-4">
+              <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Input
+          </button>
+          <button class="nav-item" data-route="output" data-testid="nav-output">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-4 h-4">
+              <path d="M4 7h12M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Output
+          </button>
+          <button class="nav-item" data-route="history" data-testid="nav-history">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-4 h-4">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 3v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            History
+          </button>
+          <button class="nav-item" data-route="dashboard" data-testid="nav-dashboard">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-4 h-4">
+              <rect x="3" y="3" width="7" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="14" y="3" width="7" height="5" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="14" y="12" width="7" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="3" y="16" width="7" height="5" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            Dashboard
+          </button>
+        </nav>
+
+        <button class="nav-item nav-logout mt-3" data-route="logout" data-testid="nav-logout">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-4 h-4">
+            <path d="M15 17l5-5-5-5M20 12H9M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Logout
+        </button>
+      </aside>
+
+      <!-- Main Content -->
+      <main
+        class="flex-1 rounded-[24px] bg-white/85 backdrop-blur-md shadow-soft border border-white/70 p-6 sm:p-8 overflow-y-auto"
+        data-testid="dashboard-main"
+      >
+        <!-- Top bar -->
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-inkSoft font-semibold" id="page-eyebrow">Workspace</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink mt-0.5" id="page-title">Input</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="status-online hidden sm:inline-flex items-center gap-1.5 text-xs text-inkSoft bg-mint-50 border border-mint-100 px-3 py-1.5 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-mint-300"></span>
+              Online
+            </span>
+            <button id="mobile-logout" class="md:hidden btn-pastel btn-ghost px-3 py-1.5 text-sm" data-testid="mobile-logout">
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Page Content -->
+        <div id="page-content" data-testid="page-content" class="space-y-5"></div>
+      </main>
+    </div>
+  </section>
+
+  <!--                     MODAL CONTAINER                     -->
+  <div id="modal-root" class="modal-backdrop" data-testid="modal-root">
+    <div class="modal-card" id="modal-card" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" data-testid="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+  <script src="./db.js"></script>
+  <script src="./renderer.js"></script>
+</body>
+</html>
